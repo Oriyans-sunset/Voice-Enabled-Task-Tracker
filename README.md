@@ -195,10 +195,3 @@ Schema Validation Libraries: **skipped**
 
 - Opted out for speed & simplicity
 
-## 5. AI Tools Usage
-Tools Used: 
-- ChatGPT (GPT-5): for researching libraries and packages (daisyUI, sequalize, react-hoook-form (even though not utilised))
-- GPT5-codex: used for assisting in generating certain functions and debugging.
-- AI assisted in generating boilerplate for the drag and drop of the kanban board as this was my first time implementing such a feature, but I customized and integrated it with my task model and state management.
-  
-_Functions and code made via AI has been marked as such with in-line comments inside the project._
