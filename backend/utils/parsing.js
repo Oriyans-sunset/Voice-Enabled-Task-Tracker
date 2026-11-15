@@ -1,10 +1,10 @@
-const OpenAI = require("openai");
+const { GoogleGenAI } = require("@google/genai");
 const dotenv = require("dotenv");
 
 dotenv.config();
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+const client = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
 });
 
 // takes raw text transcript and returns task object
@@ -46,15 +46,16 @@ Return ONLY valid JSON:
   `;
 
   try {
-    const response = await client.chat.completions.create({
-      model: "gpt-5", // good enough for our test case
-      messages: [
-        { role: "system", content: "You are a strict JSON task extractor." },
-        { role: "user", content: prompt },
-      ],
+    const response = await client.models.generateContent({
+      model: "gemini-3.5-flash-lite",
+      contents: prompt,
+      config: {
+        systemInstruction: "You are a strict JSON task extractor.",
+        responseMimeType: "application/json",
+      },
     });
 
-    const raw = response.choices[0].message.content.trim();
+    const raw = response.text.trim();
 
     // Code snippet generated using ChatGPT-codex
     const content = raw
