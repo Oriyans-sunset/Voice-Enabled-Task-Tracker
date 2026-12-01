@@ -18,6 +18,6 @@ const PRIORITY = [
   { value: "critical", label: "Critical" },
 ];
 
-const BASE_API_URL = "http://localhost:3000";
+const BASE_API_URL = "";
 
 export { priorityTone, STATUS, PRIORITY, BASE_API_URL };
